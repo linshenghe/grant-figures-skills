@@ -191,4 +191,4 @@ Do not enable `grant-figures-technical-route` until it has its own `SKILL.md`, r
 
 ## Public Repo Status
 
-This directory is ready to be initialized and published as a public Git repository. Creating the remote public repository requires an explicit external-service action, so do that only after confirming the GitHub owner/name and publish approval.
+This directory is initialized as a local Git repository and is ready to publish as a public remote repository. Creating the remote public repository requires an explicit external-service action, so do that only after confirming the GitHub owner/name and publish approval.
