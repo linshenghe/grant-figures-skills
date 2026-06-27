@@ -1,0 +1,7 @@
+interface:
+  display_name: "Grant Figures: Content Framework"
+  short_description: "生成中文基金申请书可编辑内容框架图、SVG和PNG"
+  default_prompt: "Use $grant-figures-content-framework to create an editable draw.io content framework figure for a Chinese grant application."
+
+policy:
+  allow_implicit_invocation: true

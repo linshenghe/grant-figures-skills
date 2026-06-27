@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net" modified="2026-06-27T00:00:00.000Z" agent="Codex grant-figures-skills" version="26.0.0" type="device">
+  <diagram id="content-framework-base" name="图1 内容框架图">
+    <mxGraphModel dx="1300" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="图1 内容框架图" style="text;html=1;strokeColor=none;fillColor=none;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="25" width="260" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="problem" value="研究总问题&lt;br&gt;（替换为本子核心问题）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F3F5;strokeColor=#333333;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="150" y="75" width="1000" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="framework" value="核心分析框架&lt;br&gt;概念关系 / 理论视角 / 分析维度" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="150" y="175" width="600" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="boundary" value="场景与边界条件&lt;br&gt;主体 / 制度 / 情境 / 时间边界" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="790" y="175" width="360" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="module-1" value="研究内容一：问题识别与概念界定&lt;br&gt;&lt;br&gt;核心问题：……&lt;br&gt;分析维度：……&lt;br&gt;主要内容：……&lt;br&gt;预期贡献：……" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#555555;fontSize=13;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="305" width="280" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="module-2" value="研究内容二：框架构建与维度划分&lt;br&gt;&lt;br&gt;核心问题：……&lt;br&gt;分析维度：……&lt;br&gt;主要内容：……&lt;br&gt;预期贡献：……" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#555555;fontSize=13;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="370" y="305" width="280" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="module-3" value="研究内容三：机制分析与关系解释&lt;br&gt;&lt;br&gt;核心问题：……&lt;br&gt;分析维度：……&lt;br&gt;主要内容：……&lt;br&gt;预期贡献：……" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#555555;fontSize=13;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="670" y="305" width="280" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="module-4" value="研究内容四：场景比较与优化框架&lt;br&gt;&lt;br&gt;核心问题：……&lt;br&gt;分析维度：……&lt;br&gt;主要内容：……&lt;br&gt;预期贡献：……" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#555555;fontSize=13;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="970" y="305" width="280" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="integration" value="综合解释：形成“问题识别—框架构建—机制阐释—优化建议”的内容逻辑" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F3F5;strokeColor=#333333;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="150" y="565" width="1000" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="outputs" value="最终研究产出&lt;br&gt;理论成果：概念体系 / 分析框架 / 机制解释　　实践成果：政策建议 / 评价工具 / 应用启示" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8ECEF;strokeColor=#333333;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="150" y="655" width="1000" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-problem-framework" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=1.2;strokeColor=#333333;" edge="1" parent="1" source="problem" target="framework">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-problem-boundary" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=1.2;strokeColor=#333333;" edge="1" parent="1" source="problem" target="boundary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-framework-module-1" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=1.2;strokeColor=#333333;" edge="1" parent="1" source="framework" target="module-1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-framework-module-2" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=1.2;strokeColor=#333333;" edge="1" parent="1" source="framework" target="module-2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-boundary-module-3" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=1.2;strokeColor=#333333;" edge="1" parent="1" source="boundary" target="module-3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-boundary-module-4" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=1.2;strokeColor=#333333;" edge="1" parent="1" source="boundary" target="module-4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-module-1-integration" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=1.2;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.12;entryY=0;" edge="1" parent="1" source="module-1" target="integration">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-module-2-integration" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=1.2;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.38;entryY=0;" edge="1" parent="1" source="module-2" target="integration">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-module-3-integration" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=1.2;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.62;entryY=0;" edge="1" parent="1" source="module-3" target="integration">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-module-4-integration" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=1.2;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.88;entryY=0;" edge="1" parent="1" source="module-4" target="integration">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-integration-outputs" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=1.2;strokeColor=#333333;" edge="1" parent="1" source="integration" target="outputs">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
