@@ -8,6 +8,7 @@ import base64
 import html
 import re
 import statistics
+import sys
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zlib
@@ -39,6 +40,7 @@ class CellInfo:
 class SampleInfo:
     path: Path
     diagram_name: str
+    page_index: int
     page_width: int | None
     page_height: int | None
     vertices: list[CellInfo]
@@ -66,11 +68,7 @@ def clean_value(value: str) -> str:
     return value.strip()
 
 
-def read_sample(path: Path) -> SampleInfo:
-    root = ET.parse(path).getroot()
-    diagram = root.find("diagram")
-    if diagram is None:
-        raise ValueError(f"No <diagram> found: {path}")
+def model_from_diagram(diagram: ET.Element, path: Path) -> ET.Element:
     model = diagram.find("mxGraphModel")
     if model is None:
         if not diagram.text or not diagram.text.strip():
@@ -78,7 +76,11 @@ def read_sample(path: Path) -> SampleInfo:
         payload = base64.b64decode(diagram.text.strip())
         inflated = zlib.decompress(payload, -15).decode("utf-8")
         model = ET.fromstring(urllib.parse.unquote(inflated))
+    return model
 
+
+def sample_from_diagram(path: Path, diagram: ET.Element, page_index: int) -> SampleInfo:
+    model = model_from_diagram(diagram, path)
     page_width = int(float(model.attrib["pageWidth"])) if "pageWidth" in model.attrib else None
     page_height = int(float(model.attrib["pageHeight"])) if "pageHeight" in model.attrib else None
     vertices: list[CellInfo] = []
@@ -107,11 +109,20 @@ def read_sample(path: Path) -> SampleInfo:
     return SampleInfo(
         path=path,
         diagram_name=diagram.attrib.get("name", path.stem),
+        page_index=page_index,
         page_width=page_width,
         page_height=page_height,
         vertices=vertices,
         edge_count=edge_count,
     )
+
+
+def read_samples(path: Path) -> list[SampleInfo]:
+    root = ET.parse(path).getroot()
+    diagrams = root.findall("diagram")
+    if not diagrams:
+        raise ValueError(f"No <diagram> found: {path}")
+    return [sample_from_diagram(path, diagram, index) for index, diagram in enumerate(diagrams, start=1)]
 
 
 def classify_sample(sample: SampleInfo) -> str:
@@ -152,12 +163,23 @@ def common_labels(sample: SampleInfo, limit: int = 18) -> list[str]:
     return labels[:limit]
 
 
-def infer_patterns(sample: SampleInfo) -> list[str]:
+def infer_patterns(sample: SampleInfo, sample_type: str) -> list[str]:
     text = " ".join(cell.value for cell in sample.vertices)
     patterns: list[str] = []
     dashed = sum(1 for cell in sample.vertices if cell.style.get("dashed") == "1")
     if dashed:
         patterns.append(f"Use dashed containers for major zones ({dashed} observed).")
+    if sample_type == "technical-route-style":
+        if "研究层次" in text:
+            patterns.append("Visual-only: reuse the left-side hierarchy axis placement and spacing.")
+        if "研究逻辑" in text or "方法支撑" in text:
+            patterns.append("Visual-only: reuse the right-side auxiliary axis placement; do not reuse method or process labels.")
+        if "最终研究产出" in text or "研究贡献" in text:
+            patterns.append("Visual-only: reuse the bottom output band and small sub-box rhythm.")
+        if not patterns:
+            patterns.append("Visual-only: preserve grid discipline, typography, and restrained black-and-white grouping.")
+        return patterns
+
     if all(term in text for term in ["核心问题", "分析维度", "主要内容", "预期贡献"]):
         patterns.append("Use a module matrix with rows for core question, dimension, content, and contribution.")
     if "研究层次" in text:
@@ -198,6 +220,7 @@ def summarize(samples: list[SampleInfo]) -> str:
         "- Use it to adapt layout grammar, density, fonts, strokes, fills, and grouping.",
         "- Do not copy private sample wording into a new figure unless the current proposal text supports it.",
         "- Technical-route samples may inform visual style, but they do not enable technical-route drawing in the content-framework skill.",
+        "- For technical-route samples, learn visual layout only; ignore their method, process, and stage labels.",
         "",
         "## Aggregate Visual Defaults",
         "",
@@ -235,20 +258,23 @@ def summarize(samples: list[SampleInfo]) -> str:
     for sample in samples:
         sample_type = classify_sample(sample)
         dashed = sum(1 for cell in sample.vertices if cell.style.get("dashed") == "1")
+        heading = sample.path.name
+        if sample.page_index > 1 or sum(1 for item in samples if item.path == sample.path) > 1:
+            heading = f"{sample.path.name} / page {sample.page_index}"
         lines.extend(
             [
-                f"### {sample.path.name}",
+                f"### {heading}",
                 "",
                 f"- Diagram name: {sample.diagram_name}",
                 f"- Type: {sample_type}",
                 f"- Canvas: {sample.page_width} x {sample.page_height}",
                 f"- Editable boxes: {len(sample.vertices)}; connectors: {sample.edge_count}; dashed containers: {dashed}",
-                "- Reusable patterns:",
+                "- Visual-only reusable patterns:" if sample_type == "technical-route-style" else "- Reusable patterns:",
             ]
         )
-        for pattern in infer_patterns(sample):
+        for pattern in infer_patterns(sample, sample_type):
             lines.append(f"  - {pattern}")
-        labels = common_labels(sample)
+        labels = [] if sample_type == "technical-route-style" else common_labels(sample)
         if labels:
             lines.append("- Short label anchors:")
             for label in labels[:12]:
@@ -271,6 +297,7 @@ def main() -> int:
     parser.add_argument("samples", nargs="*", help="Optional .drawio files. Defaults to raw dir.")
     parser.add_argument("--raw-dir", default=str(DEFAULT_RAW_DIR), help="Directory to scan when samples are omitted.")
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT), help="Markdown style-memory output path.")
+    parser.add_argument("--strict", action="store_true", help="Stop on the first unreadable sample instead of skipping it.")
     args = parser.parse_args()
 
     paths = collect_paths(args)
@@ -278,10 +305,18 @@ def main() -> int:
         raise SystemExit(f"No .drawio samples found. Put raw files in: {Path(args.raw_dir).expanduser().resolve()}")
 
     samples: list[SampleInfo] = []
+    errors: list[str] = []
     for path in paths:
         if path.suffix.lower() != ".drawio":
             continue
-        samples.append(read_sample(path))
+        try:
+            samples.extend(read_samples(path))
+        except Exception as exc:
+            message = f"ERROR {path}: {exc}"
+            if args.strict:
+                raise SystemExit(message) from exc
+            errors.append(message)
+            print(message, file=sys.stderr)
 
     if not samples:
         raise SystemExit("No readable .drawio samples were provided.")
@@ -291,6 +326,8 @@ def main() -> int:
     output.write_text(summarize(samples), encoding="utf-8")
     print(f"Wrote style memory: {output}")
     print(f"Samples learned: {len(samples)}")
+    if errors:
+        print(f"Skipped unreadable samples: {len(errors)}", file=sys.stderr)
     return 0
 
 

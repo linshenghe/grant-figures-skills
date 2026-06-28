@@ -7,4 +7,6 @@ work/
 outputs/
 skills/_shared/learning/raw/*
 !skills/_shared/learning/raw/.gitkeep
-skills/_shared/learning/derived/style-memory.md
+skills/_shared/learning/derived/*
+!skills/_shared/learning/derived/.gitkeep
+!skills/_shared/learning/derived/style-memory.example.md

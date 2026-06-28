@@ -176,6 +176,12 @@ skills/grant-figures-content-framework/scripts/validate_drawio.py \
 
 Manual visual QA is still required. Open the PNG/SVG and check for overlapping text, empty boxes, isolated modules, and technical-route drift.
 
+Run local script tests:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
 ## Local Learning From Approved Figures
 
 The skill set has a local learning area for figures you think look good:
@@ -198,7 +204,7 @@ This creates:
 skills/_shared/learning/derived/style-memory.md
 ```
 
-`style-memory.md` is also ignored by Git because it can contain labels extracted from private examples. When this file exists, `grant-figures-content-framework` reads it after the default style stance and uses it as local taste memory.
+Generated files under `skills/_shared/learning/derived/` are also ignored by Git because they can contain labels extracted from private examples. When `style-memory.md` exists, `grant-figures-content-framework` reads it after the default style stance and uses it as local taste memory.
 
 You can also learn directly from specific files without copying them first:
 
