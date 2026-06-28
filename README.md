@@ -34,8 +34,14 @@ grant-figures-skills/
     │   │   ├── drawio-contract.md
     │   │   ├── style-stance.md
     │   │   └── review-loop.md
-    │   └── templates/
-    │       └── content-framework-base.drawio
+    │   ├── templates/
+    │   │   └── content-framework-base.drawio
+    │   └── learning/
+    │       ├── raw/
+    │       │   └── .gitkeep
+    │       └── derived/
+    │           ├── .gitkeep
+    │           └── style-memory.example.md
     ├── grant-figures-content-framework/
     │   ├── SKILL.md
     │   ├── manifest.yaml
@@ -56,6 +62,7 @@ grant-figures-skills/
     │   │   └── drawio-layouts.md
     │   └── scripts/
     │       ├── export_drawio.sh
+    │       ├── learn_drawio_samples.py
     │       └── validate_drawio.py
     └── grant-figures-technical-route/
         └── README-placeholder.md
@@ -169,6 +176,40 @@ skills/grant-figures-content-framework/scripts/validate_drawio.py \
 
 Manual visual QA is still required. Open the PNG/SVG and check for overlapping text, empty boxes, isolated modules, and technical-route drift.
 
+## Local Learning From Approved Figures
+
+The skill set has a local learning area for figures you think look good:
+
+```text
+skills/_shared/learning/raw/
+```
+
+Put raw editable `.drawio` files there. The raw directory is ignored by Git so private proposal figures do not get published accidentally.
+
+Then run:
+
+```bash
+skills/grant-figures-content-framework/scripts/learn_drawio_samples.py
+```
+
+This creates:
+
+```text
+skills/_shared/learning/derived/style-memory.md
+```
+
+`style-memory.md` is also ignored by Git because it can contain labels extracted from private examples. When this file exists, `grant-figures-content-framework` reads it after the default style stance and uses it as local taste memory.
+
+You can also learn directly from specific files without copying them first:
+
+```bash
+skills/grant-figures-content-framework/scripts/learn_drawio_samples.py \
+  /path/to/good-content-framework.drawio \
+  /path/to/good-technical-route.drawio
+```
+
+Technical-route examples can teach the visual grammar: side axes, dashed zones, strict grid, typography, and output bands. They do not enable the v1 content-framework skill to draw technical-route figures.
+
 ## Installation
 
 Enable only the content-framework skill:
@@ -187,6 +228,7 @@ Do not enable `grant-figures-technical-route` until it has its own `SKILL.md`, r
 - Put grant-type-specific guidance in `static/fragments/`.
 - Put deeper judgment material in `references/`.
 - Put deterministic export and validation behavior in `scripts/`.
+- Keep raw learning samples and generated local style memory untracked unless the user explicitly sanitizes and chooses to publish them.
 - Do not add unrelated figure types to v1.
 
 ## Public Repo Status

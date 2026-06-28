@@ -24,6 +24,9 @@ Before drawing, write a compact figure contract in notes or the response:
 - central problem: one sentence.
 - module count: normally 3-5.
 - output stem: e.g. `fig1-content-framework`.
+- local style memory: present or absent.
+
+If local style memory exists at `../_shared/learning/derived/style-memory.md`, read it now. Apply its visual grammar only after grounding the content in the current proposal.
 
 ## 3. Structure
 
@@ -36,6 +39,8 @@ Recommended first draft:
 - middle row: 3-5 research content modules;
 - within each module: 核心问题 / 分析维度 / 主要内容 / 预期贡献;
 - bottom row: 最终研究产出.
+
+For dense applications, consider the side-axis matrix pattern if it matches the source text and local taste memory.
 
 ## 4. Draw
 

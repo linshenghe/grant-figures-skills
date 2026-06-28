@@ -13,6 +13,7 @@ Do not draw from memory. Load the routed files, then follow the workflow.
 
 1. Read [manifest.yaml](manifest.yaml).
 2. Read every file listed under `always_load`.
+   - If `../_shared/learning/derived/style-memory.md` exists, read it after the default style stance. Treat it as the user's local taste memory, but do not let it override the content-framework vs technical-route boundary.
 3. Detect `grant_type` from the application text, cover sheet, headings, or user note:
    - `education-humanities` for 教育部人文社科, 教育学, 高校思政, 教育治理, 人文社科类教育项目.
    - `national-social-science` for 国家社科基金, 国社科, 哲社, 社科重大/一般/青年项目.
@@ -23,6 +24,7 @@ Do not draw from memory. Load the routed files, then follow the workflow.
    - `references/terminology.md` when naming modules, dimensions, contributions, or outputs.
    - `references/reviewer-criteria.md` before review or when dispatching a review agent.
    - `references/drawio-layouts.md` when constructing or editing draw.io XML.
+   - `../_shared/learning/derived/style-memory.md` when the user asks to follow previously approved figures or local taste.
 
 ## Execution Contract
 

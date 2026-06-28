@@ -66,3 +66,20 @@ Technical route:
 - uses operational verbs.
 
 If the draft contains many method words, move them to notes or omit them from the figure unless the user explicitly asks for a technical route.
+
+## Pattern E: Side-Axis Matrix Framework
+
+Use when the proposal has high information density and the user prefers a rigorous black-and-white grant figure.
+
+Visual grammar:
+
+- A left side axis labels the research hierarchy, such as 研究层次 / 核心框架 / 内容展开 / 研究贡献.
+- An optional right side axis labels the internal logic, such as 研究逻辑 / 主体识别 / 过程评价 / 效果解释 / 回应优化.
+- The center uses dashed containers to group major conceptual zones.
+- The upper center states the total problem and analytical framework.
+- The middle center is a matrix: columns are modules, rows are 核心问题 / 分析维度 / 主要内容 / 预期贡献.
+- The bottom center states the integrated explanation and final contribution boxes.
+
+Use this pattern when the application already has clear modules and parallel rows. It often looks more like a serious grant figure than a row of large cards.
+
+Risk: the figure can become too dense. Keep a strong grid, use 13-16 px Chinese text, and shorten module sentences.

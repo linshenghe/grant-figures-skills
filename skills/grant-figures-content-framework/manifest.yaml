@@ -39,3 +39,7 @@ references:
       trigger: "需要具体 draw.io 布局、XML 模板、导出策略或可编辑元素检查时"
       load:
         - references/drawio-layouts.md
+    learned_style:
+      trigger: "本地存在 ../_shared/learning/derived/style-memory.md，或用户要求按以往好看的图、已认可图、raw 样本图风格绘制时"
+      load:
+        - ../_shared/learning/derived/style-memory.md

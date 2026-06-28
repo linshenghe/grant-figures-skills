@@ -5,3 +5,6 @@ __pycache__/
 *.log
 work/
 outputs/
+skills/_shared/learning/raw/*
+!skills/_shared/learning/raw/.gitkeep
+skills/_shared/learning/derived/style-memory.md
